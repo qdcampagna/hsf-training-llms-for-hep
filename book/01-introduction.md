@@ -42,7 +42,7 @@ token efficiency in your LLM applications.
 
 ### Transformers
 
-The main distinction that leads to their powerful NLP capabilities 
+The main distinction between LLMs and other NNs that leads to their powerful NLP capabilities 
 is the use of the transformer architecture. A generic transformer consists of an encoder, which 
 processes input text into a series of vectors which embed the contextual information of the input, and
 a decoder, which takes the embedding vectors and generates the output. Both the encoder and
@@ -52,6 +52,10 @@ accurate and relevant text, as it allows it to capture contextual information ab
 that are far from each other in the sequence. An example of a transformer being used in a translation task is shown here.
 
 ![A transformer translating the sentence "This is an example" into German. Gif from [hivenet](https://www.hivenet.com/post/simplifying-transformer-architecture-a-beginners-guide-to-understanding-ai-magic)](fig/transformer.gif)
+
+### Text Generation
+
+### Building the Model
 
 Building an LLM happens in stages. First, it is trained on a massive, unlabeled dataset of
 text. This dataset must be diverse enough to allow the model to pick up things like syntax,
@@ -64,3 +68,5 @@ tasks based on only a few examples. This pre-trained LLM is known as a foundatio
 Once you have a foundation model, it can be fine-tuned to perform more specific roles. This
 is done with labeled data, and comes in many different forms, such as instruction
 fine-tuning and classification fine-tuning.
+
+### From Model to Tool
