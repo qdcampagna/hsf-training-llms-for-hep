@@ -42,16 +42,23 @@ token efficiency in your LLM applications.
 
 ### Transformers
 
-The main distinction between LLMs and other NNs that leads to their powerful NLP capabilities 
-is the use of the transformer architecture. A generic transformer consists of an encoder, which 
-processes input text into a series of vectors which embed the contextual information of the input, and
-a decoder, which takes the embedding vectors and generates the output. Both the encoder and
-decoder have a self-attention mechanism, which allow them to weigh the relationship between
-different words in sequence. This is critical to a transformer's ability to generate
-accurate and relevant text, as it allows it to capture contextual information about words
-that are far from each other in the sequence. An example of a transformer being used in a translation task is shown here.
+The main distinction between LLMs and other NNs that leads to their powerful NLP capabilities is the use of the 
+transformer architecture. A generic transformer consists of an encoder, which processes input text into a series 
+of embedding vectors, and a decoder, which takes the embedding vectors and generates the output. Both the encoder 
+and decoder have a self-attention mechanism, which allow them to weigh the relationship between different words in 
+sequence. This is critical to a transformer's ability to generate accurate and relevant text, as it allows it to 
+capture contextual information about words that are far from each other in the sequence. An example of a transformer 
+being used in a translation task is shown here.
 
 ![A transformer translating the sentence "This is an example" into German. Gif from [hivenet](https://www.hivenet.com/post/simplifying-transformer-architecture-a-beginners-guide-to-understanding-ai-magic)](fig/transformer.gif)
+
+Self-attention works by calculating so-called "attention scores" between the embedding vectors of the input tokens.
+These are found by taking the dot product of the embedding vector of each token with that of every other token, which 
+forms a weight matrix. The weights for each token are normalized to 1. This is normally done using the softmax function,
+which is optimized to handle extreme values. The embedding vectors of input tokens are then multiplied by the normalized
+weight matrix, which generates an attention score vector for each token, which encodes the influence of all other tokens
+on it in the input. Going by our example, you would expect that "This" would be heavily influenced by "example", since
+"example" is the object to which "This" is referring.
 
 ### Text Generation
 
